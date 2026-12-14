@@ -384,6 +384,9 @@ class ManualActivity() : AppCompatActivity(), ControllerListener,
                 showNote(controller.moveNode.move.comment)
             }
         }
+        if (::chessView.isInitialized) {
+            chessView.requestRender()
+        }
     }
 
     // to pre-process all manuals in external_storage/xqf

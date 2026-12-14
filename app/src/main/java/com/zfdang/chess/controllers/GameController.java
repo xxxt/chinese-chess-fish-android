@@ -130,6 +130,9 @@ public class GameController implements EngineListener, SearchListener {
         game = new Game(settings.getRed_go_first());
         player.stopSearch();
         player.uciNewGame();
+        if (gui != null) {
+            gui.onGameEvent(GameStatus.UPDATEUI, "新局");
+        }
     }
 
     public synchronized void startFENGame(String fen) {

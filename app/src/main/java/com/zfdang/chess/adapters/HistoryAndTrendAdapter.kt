@@ -34,14 +34,22 @@ class HistoryAndTrendAdapter(private val context: Context, private val tableLayo
         }
 
         val dataSet = LineDataSet(entries, "红方局势评估"); // add entries to dataset
-        dataSet.setColor(Color.RED);
-        dataSet.setCircleColors(Color.RED);
-        dataSet.setDrawFilled(true);
-        dataSet.fillColor = Color.RED;
-        dataSet.fillAlpha = 20;
+        // Mono chart for e-ink: black line, no red fill wash.
+        dataSet.setColor(Color.BLACK);
+        dataSet.setCircleColors(Color.BLACK);
+        dataSet.setCircleHoleColor(Color.WHITE);
+        dataSet.setDrawFilled(false);
+        dataSet.lineWidth = 2f;
+        dataSet.circleRadius = 3f;
+        dataSet.setDrawValues(false);
 
         val lineData = LineData(dataSet);
         chart!!.setData(lineData);
+        chart.setBackgroundColor(Color.WHITE);
+        chart.axisLeft.textColor = Color.BLACK;
+        chart.axisRight.textColor = Color.BLACK;
+        chart.xAxis.textColor = Color.BLACK;
+        chart.legend.textColor = Color.BLACK;
         chart!!.invalidate(); // refresh
     }
 
@@ -57,10 +65,9 @@ class HistoryAndTrendAdapter(private val context: Context, private val tableLayo
             val col2 = tableRow.findViewById<TextView>(R.id.move_1)
             val col3 = tableRow.findViewById<TextView>(R.id.move_2)
 
-            if(!controller.settings.red_go_first) {
-                col3.setTextColor(0xFFF44336.toInt())
-                col2.setTextColor(0xFF000000.toInt())
-            }
+            // Both sides use black text; distinguish with prefix if needed later.
+            col2.setTextColor(Color.BLACK)
+            col3.setTextColor(Color.BLACK)
             col1.text = moveCount.toString()
             col2.text = String.format("%s (%s)", item.chsString, item.ucciString)
             if(i < game.history.size - 1) {
