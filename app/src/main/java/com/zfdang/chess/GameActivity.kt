@@ -489,8 +489,10 @@ class GameActivity() : AppCompatActivity(), View.OnTouchListener, ControllerList
             }
         }
 
-        // update history table
-        updateGameHistory()
+        // Adapters/views may not be ready yet if an event fires during controller init.
+        if (::historyAndTrendAdapter.isInitialized) {
+            updateGameHistory()
+        }
         if (::chessView.isInitialized) {
             chessView.requestRender()
         }
