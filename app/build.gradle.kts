@@ -32,11 +32,11 @@ android {
     }
 
     defaultConfig {
-        applicationId = "com.zfdang.chess"
+        applicationId = "com.zfdang.chess.eink"
         minSdk = 26
         targetSdk = 36
         versionCode = gitVersion()
-        versionName = "2.3"
+        versionName = "2.3-eink"
 
         ndk {
             abiFilters += listOf("arm64-v8a")
@@ -112,7 +112,7 @@ android {
         outputs.all { output ->
             if (output is BaseVariantOutputImpl) {
                 val date = SimpleDateFormat("yyyyMMdd").format(Date())
-                val filename = "ChessFish_${date}_${versionCode}_${name}.apk"
+                val filename = "ChessFishEink_${date}_${versionCode}_${name}.apk"
                 output.outputFileName = filename
             }
             true

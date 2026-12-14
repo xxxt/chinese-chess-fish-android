@@ -127,19 +127,26 @@ class GameActivity() : AppCompatActivity(), View.OnTouchListener, ControllerList
         historyAndTrendAdapter = HistoryAndTrendAdapter(this, historyTable, chart, controller)
         updateGameHistory()
 
-        // customize chart
+        // customize chart (mono for e-ink)
         chart.description = Description().apply {
             text = ""
         }
+        chart.setBackgroundColor(android.graphics.Color.WHITE)
         val xAxis = chart.xAxis
         xAxis.setGranularityEnabled(true)
         xAxis.position = com.github.mikephil.charting.components.XAxis.XAxisPosition.BOTTOM
         xAxis.granularity = 1f
+        xAxis.textColor = android.graphics.Color.BLACK
+        xAxis.axisLineColor = android.graphics.Color.BLACK
         val yAxis = chart.axisLeft
         yAxis.setDrawGridLines(false)
-        yAxis.setDrawZeroLine(true);
+        yAxis.setDrawZeroLine(true)
+        yAxis.textColor = android.graphics.Color.BLACK
+        yAxis.axisLineColor = android.graphics.Color.BLACK
+        yAxis.zeroLineColor = android.graphics.Color.BLACK
         val rightAxis = chart.axisRight
         rightAxis.setDrawGridLines(false)
+        rightAxis.textColor = android.graphics.Color.BLACK
 
         // init button status
         if(controller.isAutoPlay) {
@@ -227,6 +234,7 @@ class GameActivity() : AppCompatActivity(), View.OnTouchListener, ControllerList
             // User clicked Yes button
             controller.startNewGame()
             updateGameHistory()
+            chessView.requestRender()
             if(controller.settings.red_go_first) {
                 setStatusText("新游戏，红方先行")
             } else {
@@ -483,6 +491,9 @@ class GameActivity() : AppCompatActivity(), View.OnTouchListener, ControllerList
 
         // update history table
         updateGameHistory()
+        if (::chessView.isInitialized) {
+            chessView.requestRender()
+        }
     }
 
     // create fun to handle onbackpressed
